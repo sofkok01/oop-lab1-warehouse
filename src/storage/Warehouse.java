@@ -1,5 +1,6 @@
 package storage;
 
+import exceptions.WarehouseOverflowException;
 import model.attributes.Price;
 import model.products.Product;
 
@@ -25,7 +26,7 @@ public class Warehouse implements Iterable<Product>, Cloneable {
             throw new IllegalArgumentException("Товар не может быть null");
         }
         if (products.size() >= maxSize) {
-            throw new IllegalStateException("Превышен лимит вместимости склада");
+            throw new WarehouseOverflowException("Превышен лимит вместимости склада");
         }
         products.add(product);
     }
@@ -40,12 +41,11 @@ public class Warehouse implements Iterable<Product>, Cloneable {
         return false;
     }
 
-    public boolean removeByIndex(int index) {
+    public void removeByIndex(int index) {
         if (index < 0 || index >= products.size()) {
             throw new IndexOutOfBoundsException("Некорректный индекс: " + index);
         }
         products.remove(index);
-        return true;
     }
 
     public Product findById(int id) {

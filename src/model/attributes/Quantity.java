@@ -1,4 +1,5 @@
 package model.attributes;
+import exceptions.InvalidAttributeException;
 
 public class Quantity {
     private int value;
@@ -13,7 +14,7 @@ public class Quantity {
 
     public void setValue(int value) {
         if (value < 0) {
-            throw new IllegalArgumentException("колво не может быть отрицательным");
+            throw new InvalidAttributeException("колво не может быть отрицательным");
         }
         this.value = value;
     }

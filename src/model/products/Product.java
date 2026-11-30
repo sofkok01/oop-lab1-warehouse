@@ -1,5 +1,6 @@
 package model.products;
 
+import exceptions.InvalidAttributeException;
 import model.attributes.Price;
 import model.attributes.Quantity;
 import model.attributes.Weight;
@@ -46,9 +47,9 @@ public abstract class Product implements Cloneable {
 
     public int getId() { return id; }
     public String getName() { return name; }
-    public Price getPrice() { return price; }
-    public Quantity getQuantity() { return quantity; }
-    public Weight getWeight() { return weight; }
+    public Price getPrice() { return new Price(this.price.getValue()); }
+    public Quantity getQuantity() { return new Quantity(this.quantity.getValue()); }
+    public Weight getWeight() {  return new Weight(this.weight.getValue()); }
     public String getCategory() { return category; }
 
     public void changeQuantity(int delta) {
@@ -57,7 +58,7 @@ public abstract class Product implements Cloneable {
 
     public void setPrice(Price newPrice) {
         if (newPrice == null) {
-            throw new IllegalArgumentException("цена не может быть null");
+            throw new InvalidAttributeException("цена не может быть null");
         }
         this.price.setValue(newPrice.getValue());
     }

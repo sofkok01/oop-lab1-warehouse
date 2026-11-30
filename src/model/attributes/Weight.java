@@ -1,4 +1,5 @@
 package model.attributes;
+import exceptions.InvalidAttributeException;
 
 public class Weight {
     private double value;
@@ -13,7 +14,7 @@ public class Weight {
 
     public void setValue(double value) {
         if (value < 0) {
-            throw new IllegalArgumentException("вес не может быть отрицательным");
+            throw new InvalidAttributeException("вес не может быть отрицательным");
         }
         this.value = value;
     }
